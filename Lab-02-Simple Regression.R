@@ -73,7 +73,7 @@ cat(sprintf(' Malta: TradeShare = %.4f, Growth = %.4f;  mean TradeShare of the o
 
 # %% PLOT SCATTER AND BOTH REGRESSION LINES
 if (print2pdf == 1){ pdf( paste0(path2graphics, "Lab-03-Growth and Trade.pdf"), width = 9, height = 5 ) }
-fnt = 1.35 # font size
+fnt = 1.55 # font size
 op = par( mfrow = c(1, 1), family = "serif", las = 1,
           mgp = c(3.0, .5, 0),   # axis title, labels, line, position of y,x labels to axis
           mar = c(5, 5, 2, 2),   # bottom, left, top, right per plot, position of the subplots inside the total plot area
@@ -111,18 +111,22 @@ x  = runif(n, 0, 10)
 u  = rnorm(n, 0, 6)
 y  = 1 + 2*x + u
 lm.sim = lm(y ~ x)
+uhat 	= resid(lm.sim)
+Xuhat = x*uhat
 # cat("\014")  # this clears the console to focus on the important output 
 cat(sprintf(' One sample: b0 = %.4f, b1 = %.4f\n', coef(lm.sim)[1], coef(lm.sim)[2]))
 cat(sprintf(' sum(u.hat) = %.2e, sum(x*u.hat) = %.2e   vs   sum(u) = %.4f, sum(x*u) = %.4f\n',
             sum(resid(lm.sim)), sum(x*resid(lm.sim)), sum(u), sum(x*u)))
+# print_lm_results(lm.sim)
 
 # %% b./c. repeated samples with n = 50, for X ~ U[0,10] and X ~ U[0,20]
+maxU 	 = c(10, 100)
 N.reps = 1e4
 n      = 50
 mc_df  = data.frame()
 b1.store = matrix(NA, N.reps, 2)
 for (j in 1:2){
-  x.max = c(10, 20)[j]
+  x.max = maxU[j]
   for (r in 1:N.reps){
     x = runif(n, 0, x.max)
     y = 1 + 2*x + rnorm(n, 0, 6)
@@ -151,7 +155,7 @@ bgrd = seq(0.8, 3.2, length.out = 400)
 lines(bgrd, dnorm(bgrd, 2, mc_df$SD.theory[1]), col = "steelblue", lwd = 2)
 lines(bgrd, dnorm(bgrd, 2, mc_df$SD.theory[2]), col = "red3", lwd = 2)
 set_axis_ticks(tcl = .15, cex = fnt-.1)
-legend("topright", legend = paste0("X ~ U[0,", c(10, 20), "]"), 
+legend("topright", legend = paste0("X ~ U[0,", maxU, "]"), 
         fill = c( rgb(.27,.51,.71,.6), 
                   rgb(.80,.10,.10,.4)),
         border = "white", bty = "o", bg = "white", cex = fnt-.2)
