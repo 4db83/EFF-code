@@ -20,6 +20,7 @@ vcov_robust = function(fit) vcovHC(fit, type = "HC1")
 
 # %% SCRIPT STARTS HERE: one cell for each question
 # QUESTION 6) TSLS WITH TWO INSTRUMENTS
+# **********************************************************************************************************************************
 # [W2020] Example 15.5 (mroz, working women)
 data("mroz", package = "wooldridge")
 mroz = subset(mroz, inlf == 1) 
@@ -65,6 +66,7 @@ cat(sprintf(' GIVE formula: b.1 = %.6f;  ivreg: b.1 = %.6f;  mean(x.hat) - mean(
             b.1.give, coef(iv.simple)[2], mean(x.hat) - mean(x)))
 
 # %% QUESTION 7) TESTING FOR ENDOGENEITY
+# **********************************************************************************************************************************
 # [W2020] Example 15.7
 # a. regression based (control function) version of the Hausman test
 mroz$v.hat = resid(lm.first)                            # first stage residuals

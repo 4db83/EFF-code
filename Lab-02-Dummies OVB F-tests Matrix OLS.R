@@ -39,12 +39,13 @@ lm.jk = lm(log(ahe) ~ age + female + bachelor + female:age + bachelor:age, data 
 print( coeftest(lm.jk, vcov = vcovHC(lm.jk, type = "HC1")) )
 
 # %% QUESTION 11) OMITTED VARIABLE BIAS
+# *************************************************************************************************
 # California test scores (Lectures 5 and 7)
 CASchools = read_xlsx("./data/caschool.xlsx")
 lm.short = lm(testscr ~ str,          data = CASchools)
 lm.long  = lm(testscr ~ str + el_pct, data = CASchools)
 lm.aux   = lm(el_pct  ~ str,          data = CASchools)    # auxiliary regression of omitted on included regressor
-prnt.long = print_lm_results(lm.long)
+print_lm_results(lm.long)
 b.short = coef(lm.short)[2];  b.long = coef(lm.long)[2:3];  d1 = coef(lm.aux)[2]
 cat(sprintf(' Short regression slope       = %.6f\n', b.short))
 cat(sprintf(' Long slope + b2*delta1       = %.6f + (%.6f)*(%.6f) = %.6f\n', b.long[1], b.long[2], d1, b.long[1] + b.long[2]*d1))

@@ -5,7 +5,7 @@ par(family = "serif", las = 1); options(digits = 8); options(scipen = 999);  opt
 # install pacman: if not installed
 if(!"pacman" %in% installed.packages()){install.packages("pacman")}
 # load/install: other required packages
-pacman::p_load(dplyr,readxl,sandwich,lmtest,AER)
+pacman::p_load(dplyr,readxl,sandwich,lmtest,AER,wooldridge)
 # load helper functions stored in functions_path
 functions_path  = c("./helper_functions/")
 invisible(lapply( paste0(functions_path, list.files(functions_path, "*.R")), source ))
@@ -56,6 +56,7 @@ print(format(se_df, digits = 6, nsmall = 6), row.names = FALSE)
 print( coeftest(lm.testscr_str, vcov = vcovHC(lm.testscr_str, type = "HC1")) )
 
 # %% QUESTION 7) COVERAGE OF 95% CONFIDENCE INTERVALS IN REPEATED SAMPLES
+# *************************************************************************************************
 # Y = 1 + 2X + u, X ~ U[0,10]; homoskedastic errors: sd(u|X) = 5, heteroskedastic errors: sd(u|X) = X
 set.seed(42)
 N.reps = 1e4
@@ -82,7 +83,7 @@ for (r in 1:N.reps){
 cat(" Coverage rates of nominal 95% confidence intervals for b1\n")
 print(round(apply(cover, c(2,3), mean), 4))
 
-# %% PLOT THE FIRST 100 CONFIDENCE INTERVALS (homoskedastic case, usual SE)
+# PLOT THE FIRST 100 CONFIDENCE INTERVALS (homoskedastic case, usual SE)
 if (print2pdf == 1){ pdf( paste0(path2graphics, "Lab-04-CI Coverage.pdf"), width = 9, height = 4.5 ) }
 fnt = 1.35 # font size
 op = par( mfrow = c(1, 1), family = "serif", las = 1,

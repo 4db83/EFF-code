@@ -43,8 +43,11 @@ find_roots = function(f, grid, ...){
   f.grid = sapply(grid, f, ...)
   k = which(diff(sign(f.grid)) != 0)
   sapply(k, function(j) uniroot(f, c(grid[j], grid[j+1]), ..., tol = 1e-12)$root)
-}
+} 
+
+# *************************************************************************************************************
 # QUESTION 2: the CKLS model r_{t+1} - r_t = alpha + beta r_t + sigma r_t^gamma z_{t+1}, instruments [1, r_t]'
+# *************************************************************************************************************
 ckls_mom = function(r){
   dr  = diff(r)                              # r_{t+1} - r_t
   r.0 = head(r, -1)                          # r_t
@@ -73,6 +76,7 @@ ckls_mom = function(r){
 
 # %% SCRIPT STARTS HERE: one cell for each question
 # QUESTION 2) LEVELS EFFECT IN US INTEREST RATES
+# **************************************************************************************************
 # [MHH2013] Section 10.5.2 and Exercise 10.9
 lv = read.csv("./data/mhh_level.csv")
 maturities = c("r0m", "r1m", "r3m", "r6m", "r9m", "r10y")
@@ -123,7 +127,7 @@ test.df = data.frame( Maturity = levels.df$Maturity,
                       t.15     = (levels.df$gamma - 1.5)/levels.df$se.gamma )
 print_table(test.df)
 
-# %% e. PLOT (r_{t+1} - r_t)/r_t^gamma FOR gamma = 0, 0.5, 1.0, 1.5 (3 MONTH RATE)
+# e. PLOT (r_{t+1} - r_t)/r_t^gamma FOR gamma = 0, 0.5, 1.0, 1.5 (3 MONTH RATE)
 fnt = 1.8 # font size
 if (print2pdf == 1){fnt = 1.35; pdf( paste0(path2graphics, pdf_name[1]), width = 9, height = 6 ) }
 op = par( mfrow = c(2, 2), family = "serif", las = 1,
@@ -195,7 +199,7 @@ alpha.cir = 2*kappa.cir/sigma.cir^2
 cat(sprintf(' CIR stationary gamma: p = %.4f, alpha = %.4f, mean = %.4f, sd = %.4f (data: mean %.4f, sd %.4f)\n',
             p.cir, alpha.cir, p.cir/alpha.cir, sqrt(p.cir)/alpha.cir, mu.hat, sqrt(sigma2.hat)))
 
-# %% c. PLOT THE HISTOGRAM WITH THE FITTED GAMMA, LOGNORMAL AND CIR DENSITIES
+# % c. PLOT THE HISTOGRAM WITH THE FITTED GAMMA, LOGNORMAL AND CIR DENSITIES
 fnt = 1.8 # font size
 if (print2pdf == 1){fnt = 1.35; pdf( paste0(path2graphics, pdf_name[2]), width = 9, height = 4.5 ) }
 op = par( mfrow = c(1, 1), family = "serif", las = 1,

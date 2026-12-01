@@ -32,6 +32,7 @@ sim_market = function(n, s.s = 1, s.d = 1, g.2 = 1){
 
 # %% SCRIPT STARTS HERE: one cell for each question
 # QUESTION 1) MEASUREMENT ERROR: ATTENUATION BIAS AND AN IV FIX
+# **********************************************************************************************************************************
 # Y = 2 X.star + u, observed X = X.star + e; a second noisy measure W = X.star + e.2 is the instrument
 set.seed(71)
 N.reps   = 2000
@@ -90,6 +91,7 @@ cat(sprintf(' Calc-3 Q3 case (s.d = 2, s.s = 1): OLS = %.4f, formula b.1 s.d^2/(
 g.1 = -1
 
 # %% QUESTION 3) RETURN TO EDUCATION FOR MARRIED WOMEN
+# **********************************************************************************************************************************
 # [W2020] Example 15.1 (data mroz)
 data("mroz", package = "wooldridge")
 mroz = subset(mroz, inlf == 1)                            # women in the labour force (wage observed), n = 428

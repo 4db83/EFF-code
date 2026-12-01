@@ -101,8 +101,9 @@ prnt.salary_roe = print_lm_results(lm.salary_roe)
 cat(sprintf(' Predicted salary at roe = 0: %.3f, at roe = 30: %.3f\n',
             predict(lm.salary_roe, data.frame(roe = 0)), predict(lm.salary_roe, data.frame(roe = 30))))
 
-# %% QUESTION 4) MONTE CARLO: SAMPLING DISTRIBUTION OF OLS
-# Wooldridge C2.8 and Lecture 3
+# %% QUESTION 4) MONTE CARLO: SAMPLING DISTRIBUTION OF OLS 
+# **************************************************************************************************
+# Wooldridge C2.8 and Lecture 3 
 # a. one sample, Y = 1 + 2X + u, X ~ U[0,10], u ~ N(0,36)
 set.seed(123)
 n  = 500
@@ -110,11 +111,12 @@ x  = runif(n, 0, 10)
 u  = rnorm(n, 0, 6)
 y  = 1 + 2*x + u
 lm.sim = lm(y ~ x)
+# cat("\014")  # this clears the console to focus on the important output 
 cat(sprintf(' One sample: b0 = %.4f, b1 = %.4f\n', coef(lm.sim)[1], coef(lm.sim)[2]))
 cat(sprintf(' sum(u.hat) = %.2e, sum(x*u.hat) = %.2e   vs   sum(u) = %.4f, sum(x*u) = %.4f\n',
             sum(resid(lm.sim)), sum(x*resid(lm.sim)), sum(u), sum(x*u)))
 
-# b./c. repeated samples with n = 50, for X ~ U[0,10] and X ~ U[0,20]
+# %% b./c. repeated samples with n = 50, for X ~ U[0,10] and X ~ U[0,20]
 N.reps = 1e4
 n      = 50
 mc_df  = data.frame()
@@ -133,7 +135,7 @@ for (j in 1:2){
 }
 print(format(mc_df, digits = 4, nsmall = 4), row.names = FALSE)
 
-# %% d. PLOT THE SAMPLING DISTRIBUTIONS OF b1
+# d. PLOT THE SAMPLING DISTRIBUTIONS OF b1
 if (print2pdf == 1){ pdf( paste0(path2graphics, "Lab-03-MC Sampling Distribution.pdf"), width = 9, height = 5 ) }
 op = par( mfrow = c(1, 1), family = "serif", las = 1,
           mgp = c(3.0, .5, 0), mar = c(5, 5, 2, 2), oma = c(1, 1, 1, 1), tcl = -0.25)
